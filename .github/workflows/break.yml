@@ -1,0 +1,50 @@
+name: break
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - run: pip install poisson-break
+      - name: Take the agent as it was before the pull request
+        run: |
+          mkdir before
+          git archive HEAD^1 | tar -x -C before
+          cat > agent_before.py <<'EOF'
+          import importlib, operator, sys, tomllib
+          from pathlib import Path
+
+          here, before = Path.cwd(), Path.cwd() / "before"
+          settings = tomllib.loads(Path("break.toml").read_text(encoding="utf-8"))
+          module, _, function = settings["target"]["entry"].partition(":")
+
+          # Forget each module the agent has loaded from this repository, so that the import below
+          # takes them from before/.
+          files = {name: Path(getattr(held, "__file__", None) or "/") for name, held in sys.modules.items()}
+          ours = {name.partition(".")[0] for name, file in files.items()
+                  if file.is_relative_to(here) and not file.is_relative_to(sys.prefix)}
+          ours = (ours | {module.partition(".")[0]}) - {__name__, "__main__"}
+          for name in files:
+              if name.partition(".")[0] in ours:
+                  del sys.modules[name]
+          sys.path[:0] = [str(before), str(before / "src")]
+          loaded = importlib.import_module(module)
+          if not Path(loaded.__file__).is_relative_to(before):
+              raise ImportError(f"{module} is not in before/")
+          agent = operator.attrgetter(function)(loaded)
+          EOF
+      - name: Recheck every finding
+        run: |
+          set -o pipefail
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          poisson-break recheck --yes --check --old agent_before:agent 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "${code:-0}"
