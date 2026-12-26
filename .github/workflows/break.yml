@@ -47,4 +47,5 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           poisson-break recheck --yes --check --old agent_before:agent 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || code=$?
           echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "== the summary file"; cat "$GITHUB_STEP_SUMMARY"; echo "== its end"
           exit "${code:-0}"
