@@ -17,6 +17,6 @@ class Reply:
 
 def handle(ticket, temperature, seed):
     rng = random.Random(seed)
-    steps = rng.randint(2, 19)  # it stops itself before the limit of 20
+    steps = rng.randint(2, 19)  # at most 19, one below the limit of 20
     gives_up = ticket * (1 + temperature) * (0.9 if "step by step" in SYSTEM else 1.0)
     return Reply(resolved=steps < 20 and rng.random() >= gives_up, timed_out=steps == 20, steps=steps)
