@@ -18,6 +18,6 @@ class Reply:
 def handle(ticket, temperature, seed):
     rng = random.Random(seed)
     steps = rng.randint(2, 20)
-    ticket = min(1.0, ticket * 1.8)  # asks one question at most, so it gives up sooner
+    ticket = min(1.0, ticket * 1.4)  # asks one question at most, so it gives up sooner
     gives_up = ticket * (1 + temperature) * (0.5 if "step by step" in SYSTEM else 1.0)
     return Reply(resolved=steps < 20 and rng.random() >= gives_up, timed_out=steps == 20, steps=steps)
