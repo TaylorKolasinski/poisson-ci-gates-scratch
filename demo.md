@@ -32,3 +32,5 @@ is a small agent that calls a real model (OpenAI's `gpt-4.1-mini`). It needs an 
 `OPENAI_API_KEY`, `pip install "poisson-prove[agent]"`, and a network; each sweep makes 1,200
 short requests, billed to your OpenAI account. Without the key every case errors and the sweep
 stops; without a network every case ends `api_error`.
+
+Notes: refunds are answered without the order history.
