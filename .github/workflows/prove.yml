@@ -14,10 +14,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install poisson-prove -e .
+      - id: base
+        run: echo "sha=$(git cat-file -p HEAD | sed -n 's/^parent //p' | head -1)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: prove-runs
-          key: prove-baseline-${{ github.event.pull_request.base.sha }}
+          key: prove-baseline-${{ steps.base.outputs.sha }}
           fail-on-cache-miss: true
       - run: poisson-prove sweep --yes --pair-with latest
       - id: check
@@ -25,7 +27,7 @@ jobs:
       - if: always() && steps.check.outcome != 'skipped'
         run: python make_comment.py check.json > comment.md && cat comment.md >> "$GITHUB_STEP_SUMMARY"
       - if: always() && steps.check.outcome != 'skipped' && !github.event.pull_request.head.repo.fork
-        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md
+        run: gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body-file comment.md --edit-last --create-if-none
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
