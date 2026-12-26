@@ -12,7 +12,7 @@ TICKETS = {"refund": 0.30, "password": 0.10, "shipping": 0.20}
 class Reply:
     resolved: bool
     timed_out: bool
-    steps: int
+    step_count: int
 
 
 def handle(ticket, temperature, seed):
