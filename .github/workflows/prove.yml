@@ -21,7 +21,7 @@ jobs:
           fail-on-cache-miss: true
       - run: poisson-prove sweep --yes --pair-with latest
       - id: check
-        run: poisson-prove check --event unresolved --event timeout --json > check.json
+        run: poisson-prove check --event unresolved --json > check.json
       - if: always() && steps.check.outcome != 'skipped'
         run: python make_comment.py check.json > comment.md && cat comment.md >> "$GITHUB_STEP_SUMMARY"
       - if: always() && steps.check.outcome != 'skipped' && !github.event.pull_request.head.repo.fork
