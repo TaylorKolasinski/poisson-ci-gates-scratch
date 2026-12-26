@@ -1,1 +1,1 @@
-SYSTEM = "Answer the customer's ticket step by step. Ask before refunding."
+SYSTEM = "Answer the customer's ticket. Ask before refunding."

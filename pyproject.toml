@@ -1,6 +1,0 @@
-[project]
-name = "support-bot"
-version = "0.1.0"
-
-[tool.setuptools]
-py-modules = []
