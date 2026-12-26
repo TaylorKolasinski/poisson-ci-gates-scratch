@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from prompts import SYSTEM
 
 #: Each ticket, as the share of attempts on it that end unresolved.
-TICKETS = {"refund": 0.30, "password": 0.10, "shipping": 0.20}
+TICKETS = {"refund": 0.45, "password": 0.10, "shipping": 0.20}
 
 
 @dataclass
