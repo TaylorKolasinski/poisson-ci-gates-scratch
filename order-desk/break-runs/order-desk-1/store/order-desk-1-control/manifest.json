@@ -1,0 +1,53 @@
+{
+  "axis_types": {
+    "case": "categorical"
+  },
+  "backend": "poisson-break",
+  "created_at": "2026-12-26T19:28:11.955565Z",
+  "declared": null,
+  "environment": {
+    "hunt": "order-desk-1",
+    "platform": "macOS-26.3-arm64-arm-64bit",
+    "poisson_break_version": "0.3.8",
+    "python": "3.12.13 (main, May 10 2026, 19:20:41) [Clang 22.1.3 ]",
+    "stage": "control",
+    "sweep": {
+      "axis_types": {
+        "case": "categorical"
+      },
+      "configs": [
+        {
+          "case": "status-4821"
+        },
+        {
+          "case": "status-4823"
+        },
+        {
+          "case": "status-4825"
+        },
+        {
+          "case": "status-4822"
+        },
+        {
+          "case": "status-4824"
+        },
+        {
+          "case": "status-4826"
+        }
+      ],
+      "duplicates_dropped": 6,
+      "replicates": 2,
+      "retain_traces_for": null,
+      "t_unit": "seconds",
+      "target_id": "agent:order_desk"
+    }
+  },
+  "poisson_prove_version": "0.7.4",
+  "retain_traces_for": null,
+  "run_id": "order-desk-1-control",
+  "run_salt": "7-control",
+  "schema_version": 1,
+  "status": "complete",
+  "t_unit": "seconds",
+  "target_id": "agent:order_desk"
+}

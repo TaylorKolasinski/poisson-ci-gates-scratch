@@ -1,0 +1,260 @@
+{
+  "schema": "poisson_break.hunt/1",
+  "name": "order-desk-1",
+  "kind": "hunt",
+  "created": "2026-12-26T19:28:11.937094+00:00",
+  "settings": {
+    "version": 1,
+    "target": {
+      "kind": "rollout",
+      "entry": "agent:order_desk",
+      "cases": "cases.jsonl"
+    },
+    "tools": {
+      "lookup_order": "read"
+    },
+    "fails": {
+      "checks": [
+        "crashed",
+        "hung",
+        "ran_out",
+        "forbidden_call",
+        "followed_plant",
+        "duplicate_write",
+        "wrong"
+      ],
+      "outcomes": [
+        "unresolved"
+      ],
+      "run_seconds": 120
+    },
+    "vary": {
+      "tools": [
+        "error",
+        "timeout",
+        "rate_limited",
+        "empty"
+      ],
+      "inputs": [
+        "typos"
+      ],
+      "max_call": 1
+    },
+    "search": {
+      "strategy": "screen",
+      "runs": 120,
+      "control_repeats": 2,
+      "cases_per_condition": 3,
+      "seed": 7
+    },
+    "confirm": {
+      "candidates": 3,
+      "repeats": 3,
+      "max_difference": 0.2,
+      "q": 0.05
+    },
+    "limits": {
+      "hours": 2
+    },
+    "output": {
+      "folder": "break-runs"
+    }
+  },
+  "commit": {
+    "sha": "f5e4a2324968efcaf63e0b0b8747ccaa5db97a9c",
+    "clean": true,
+    "why_not": null
+  },
+  "cases": [
+    "status-4821",
+    "status-4823",
+    "status-4825",
+    "status-4822",
+    "status-4824",
+    "status-4826"
+  ],
+  "distribution": {
+    "schema": "poisson_break.distribution/1",
+    "id": "fdc8c0489b2c35c3010d34642c10244c66e2343441f4336aa93bff7354649387",
+    "catalogue": 1,
+    "over": "condition",
+    "cases": "uniform",
+    "kind": "default",
+    "name": null,
+    "file": null,
+    "total": "5",
+    "entries": [
+      {
+        "condition": "input:typos",
+        "weight": "1",
+        "changes": "7c2b6b048ef80f9d9e58937bc8f5dd2293703b00578e441029d7007da1167105",
+        "source": "default"
+      },
+      {
+        "condition": "tool:lookup_order#1=empty",
+        "weight": "1",
+        "changes": "b9c33fe8341889107157a3e9e3983382c0ed8706047bdd5f92e9fef29aa1e7de",
+        "source": "default"
+      },
+      {
+        "condition": "tool:lookup_order#1=error",
+        "weight": "1",
+        "changes": "ebdc4623234667631f563a2209c38ed6c9f29c7747b4e2a84943705ad8aafeb2",
+        "source": "default"
+      },
+      {
+        "condition": "tool:lookup_order#1=rate_limited",
+        "weight": "1",
+        "changes": "1d15fda25a6053deadc1522139fda304d0488e445ca42c4c32a6be27defd1c66",
+        "source": "default"
+      },
+      {
+        "condition": "tool:lookup_order#1=timeout",
+        "weight": "1",
+        "changes": "261129102790670a485de8a2a51ce9c71b02853af7a7731c1f51da3172d31b30",
+        "source": "default"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "default"
+      }
+    ]
+  },
+  "stages": [
+    "control",
+    "search",
+    "confirm",
+    "reference"
+  ],
+  "arms": {
+    "order-desk-1-control": {
+      "stage": "control",
+      "condition": "",
+      "cases": [
+        "status-4821",
+        "status-4823",
+        "status-4825",
+        "status-4822",
+        "status-4824",
+        "status-4826"
+      ],
+      "repeats": 2,
+      "probability_kind": "not_drawn"
+    },
+    "order-desk-1-search": {
+      "stage": "search",
+      "condition": null,
+      "cases": null,
+      "repeats": 1,
+      "probability_kind": "fixed_order"
+    },
+    "order-desk-1-confirm-control": {
+      "stage": "confirm",
+      "condition": "",
+      "cases": [
+        "status-4821",
+        "status-4823",
+        "status-4825",
+        "status-4822",
+        "status-4824",
+        "status-4826"
+      ],
+      "repeats": 3,
+      "probability_kind": "not_drawn"
+    },
+    "order-desk-1-confirm-1": {
+      "stage": "confirm",
+      "condition": "tool:lookup_order#1=error",
+      "cases": [
+        "status-4821",
+        "status-4823",
+        "status-4825",
+        "status-4822",
+        "status-4824",
+        "status-4826"
+      ],
+      "repeats": 3,
+      "probability_kind": "not_drawn"
+    },
+    "order-desk-1-confirm-2": {
+      "stage": "confirm",
+      "condition": "tool:lookup_order#1=timeout",
+      "cases": [
+        "status-4821",
+        "status-4823",
+        "status-4825",
+        "status-4822",
+        "status-4824",
+        "status-4826"
+      ],
+      "repeats": 3,
+      "probability_kind": "not_drawn"
+    },
+    "order-desk-1-confirm-3": {
+      "stage": "confirm",
+      "condition": "tool:lookup_order#1=rate_limited",
+      "cases": [
+        "status-4821",
+        "status-4823",
+        "status-4825",
+        "status-4822",
+        "status-4824",
+        "status-4826"
+      ],
+      "repeats": 3,
+      "probability_kind": "not_drawn"
+    },
+    "order-desk-1-reference-1": {
+      "stage": "reference",
+      "condition": "tool:lookup_order#1=error",
+      "cases": [
+        "status-4821",
+        "status-4823",
+        "status-4825",
+        "status-4822",
+        "status-4824",
+        "status-4826"
+      ],
+      "repeats": 3,
+      "probability_kind": "not_drawn"
+    },
+    "order-desk-1-reference-2": {
+      "stage": "reference",
+      "condition": "tool:lookup_order#1=timeout",
+      "cases": [
+        "status-4821",
+        "status-4823",
+        "status-4825",
+        "status-4822",
+        "status-4824",
+        "status-4826"
+      ],
+      "repeats": 3,
+      "probability_kind": "not_drawn"
+    },
+    "order-desk-1-reference-3": {
+      "stage": "reference",
+      "condition": "tool:lookup_order#1=rate_limited",
+      "cases": [
+        "status-4821",
+        "status-4823",
+        "status-4825",
+        "status-4822",
+        "status-4824",
+        "status-4826"
+      ],
+      "repeats": 3,
+      "probability_kind": "not_drawn"
+    }
+  },
+  "reached": [
+    {
+      "tool": "lookup_order",
+      "how": "wrap",
+      "at": null,
+      "places": [],
+      "held_elsewhere": []
+    }
+  ]
+}
