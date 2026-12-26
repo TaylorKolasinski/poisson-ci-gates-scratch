@@ -1,0 +1,37 @@
+{
+  "schema": "poisson_break.confirm/1",
+  "stages": [
+    {
+      "number": 1,
+      "repeats": 3,
+      "cases": [
+        "status-4821",
+        "status-4823",
+        "status-4825",
+        "status-4822",
+        "status-4824",
+        "status-4826"
+      ],
+      "q": 0.05,
+      "max_difference": 0.2,
+      "arms": [
+        {
+          "arm": "confirm-control",
+          "condition": ""
+        },
+        {
+          "arm": "confirm-1",
+          "condition": "tool:lookup_order#1=error"
+        },
+        {
+          "arm": "confirm-2",
+          "condition": "tool:lookup_order#1=rate_limited"
+        },
+        {
+          "arm": "confirm-3",
+          "condition": "tool:lookup_order#1=timeout"
+        }
+      ]
+    }
+  ]
+}

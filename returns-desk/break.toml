@@ -1,0 +1,32 @@
+# The returns desk: its agent, its cases and what a hunt may change.
+version = 1
+
+[target]
+kind = "rollout"
+entry = "agent:returns_desk"
+cases = "cases.jsonl"
+
+[tools]
+lookup_order = "read"
+
+[fails]
+outcomes = ["unresolved"]           # the outcome the desk reports when it gives up
+
+[vary]
+tools = ["error", "timeout", "rate_limited", "empty"]
+inputs = ["typos"]
+max_call = 1
+
+[search]
+strategy = "screen"
+runs = 120
+control_repeats = 2
+cases_per_condition = 3
+seed = 7
+
+[confirm]
+candidates = 3
+repeats = 3
+
+[output]
+folder = "break-runs"

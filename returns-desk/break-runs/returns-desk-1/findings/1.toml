@@ -1,0 +1,36 @@
+schema = "poisson_break.finding/1"
+number = 1
+hunt = "returns-desk-1"
+condition = "tool:lookup_order#1=error"
+cases = ["status-4821", "status-4823", "status-4825", "status-4822", "status-4824", "status-4826"]
+repeats = 3
+stage = 1
+arm = "returns-desk-1-confirm-1"
+control_arm = "returns-desk-1-confirm-control"
+rate = 0.5
+control_rate = 0.0
+difference = 0.5
+lo = 0.21265275486856888
+hi = 0.7336388591138246
+p = 0.00025000000000000006
+adjusted_p = 0.00025000000000000006
+q = 0.05
+judged_by = "break"
+flagged = []
+reference = "returns-desk-1-reference-1"
+replay = "poisson-break replay 1 --hunt returns-desk-1"
+trace = "poisson-trace fix-check returns-desk-1-confirm-control returns-desk-1-confirm-1 --inputs all --event failed --max-mde 0.2 --store break-runs/returns-desk-1/store"
+
+[kinds]
+failed = 9
+
+[signals]
+gave_up = 9
+retry_storm = 0
+over_budget = 0
+
+[left_out]
+"not re-run on the old version" = 0
+"not re-run on the new version" = 0
+"no outcome on the old version" = 0
+"no outcome on the new version" = 0

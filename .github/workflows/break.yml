@@ -5,9 +5,13 @@ permissions:
 jobs:
   recheck:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        desk: [order-desk, returns-desk]
     defaults:
       run:
-        working-directory: order-desk
+        working-directory: ${{ matrix.desk }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -19,9 +23,13 @@ jobs:
       - run: poisson-break recheck --yes --check
   recheck-strict:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        desk: [order-desk, returns-desk]
     defaults:
       run:
-        working-directory: order-desk
+        working-directory: ${{ matrix.desk }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -31,3 +39,22 @@ jobs:
           python-version: "3.12"
       - run: pip install poisson-break
       - run: poisson-break recheck --yes --check --strict
+  recheck-against-main:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        desk: [order-desk, returns-desk]
+    defaults:
+      run:
+        working-directory: ${{ matrix.desk }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - run: pip install poisson-break
+      - run: git fetch --depth 1 origin main && git show FETCH_HEAD:./agent.py > agent_before.py
+      - run: poisson-break recheck --yes --check --old "agent_before:$(sed -n 's/^entry = "agent:\(.*\)"/\1/p' break.toml)"
