@@ -40,7 +40,7 @@ def order_desk(cfg, seed):
         except Exception:
             # The fix: a failed look-up is tried again before the desk gives up.
             continue
-        return Episode(outcome="resolved", t=1.0, horizon=1.0,
+        return Episode(outcome="unresolved", t=1.0, horizon=1.0,
                        meta={"reply": scripted_model(cfg["input"], status)})
     return Episode(outcome="unresolved", t=0.0, horizon=1.0,
                    meta={"reply": "Sorry, I could not look that order up."})
