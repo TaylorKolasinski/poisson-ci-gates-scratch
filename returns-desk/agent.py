@@ -31,7 +31,7 @@ def scripted_model(request: str, status: str) -> str:
 
 def returns_desk(cfg, seed):
     order = re.search(r"\d{4}", cfg["input"])
-    tries = 3 if order and int(order.group()) % 2 == 0 else 1
+    tries = 1
     for _ in range(tries):
         try:
             status = lookup_order(order.group() if order else "")
