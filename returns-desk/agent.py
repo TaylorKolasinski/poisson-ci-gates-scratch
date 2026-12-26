@@ -40,6 +40,6 @@ def returns_desk(cfg, seed):
             status = None
     if status is None:
         return Episode(outcome="unresolved", t=0.0, horizon=1.0,
-                       meta={"reply": "Sorry, I could not find that order just now."})
+                       meta={"reply": "Sorry, I could not look that order up."})
     return Episode(outcome="resolved", t=1.0, horizon=1.0,
                    meta={"reply": scripted_model(cfg["input"], status)})
