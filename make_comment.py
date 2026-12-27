@@ -10,22 +10,22 @@ def name(cell):
 
 
 def could_miss(events):
-    """The rise a pass would have caught 4 times in 5, in points, and where it catches none that often."""
+    """The change for the worse a pass would have caught 4 times in 5, in points, and where it catches none."""
     points, blind = set(), []
     for event, e in events.items():
         key = "mde_fall" if e["kind"] == "success" else "mde_rise"
         for cell in e["cells"]:
             size = cell.get(f"{key}_verdict", cell[key])
-            if size is None:
-                blind.append(f"{event} in {name(cell)}")
-            else:
+            if size is not None:
                 points.add(math.ceil(round(size * 100, 6)))
+            elif cell.get(f"{key}_note") != "no room":  # where every episode failed already, nothing can get worse
+                blind.append(f"{event} in {name(cell)}")
     if points:
-        rise = f"{min(points)} to {max(points)}" if len(points) > 1 else f"{min(points)}"
+        size = f"{min(points)} to {max(points)}" if len(points) > 1 else f"{min(points)}"
         which = ", depending on the condition," if len(points) > 1 else ""
-        yield f"This check would catch one condition failing {rise} percentage points more often{which} 4 times in 5. A smaller rise can pass."
+        yield f"This check would catch one condition failing {size} percentage points more often{which} 4 times in 5. A smaller change can pass."
     if blind:
-        yield f"No rise, however large, is caught 4 times in 5 for: {'; '.join(blind)}."
+        yield f"No change for the worse, however large, is caught 4 times in 5 for: {'; '.join(blind)}."
 
 
 path = sys.argv[1]
