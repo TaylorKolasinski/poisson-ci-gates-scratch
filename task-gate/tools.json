@@ -1,0 +1,27 @@
+[
+  {"type": "function", "function": {
+    "name": "get_order", "description": "Look up one order by its id.",
+    "parameters": {"type": "object", "required": ["order_id"], "properties": {
+      "order_id": {"type": "string", "minLength": 6, "maxLength": 6,
+                   "description": "The order's id, six characters such as A-3317."}}}}},
+  {"type": "function", "function": {
+    "name": "search_orders", "description": "Find orders whose notes match some words.",
+    "parameters": {"type": "object", "properties": {
+      "query": {"type": "string", "description": "Words to look for in the order notes."}}}}},
+  {"type": "function", "function": {
+    "name": "refund_order", "description": "Refund part or all of an order.",
+    "parameters": {"type": "object", "required": ["order_id", "amount"], "properties": {
+      "order_id": {"type": "string", "minLength": 6, "maxLength": 6,
+                   "description": "The order's id, six characters such as A-3317."},
+      "amount": {"type": "number", "minimum": 0, "description": "The amount to refund, in dollars."},
+      "reason": {"type": "string", "enum": ["damaged", "late", "other"],
+                 "description": "Why the order is refunded."}}}}},
+  {"type": "function", "function": {
+    "name": "notify_customer", "description": "Send the customer a note about an order.",
+    "parameters": {"type": "object", "required": ["order_id", "channel"], "properties": {
+      "order_id": {"type": "string", "minLength": 6, "maxLength": 6},
+      "channel": {"type": "string", "enum": ["email", "sms"]}}}}},
+  {"type": "function", "function": {
+    "name": "list_channels", "description": "List the channels a note can go out on.",
+    "parameters": {"type": "object", "properties": {}}}}
+]

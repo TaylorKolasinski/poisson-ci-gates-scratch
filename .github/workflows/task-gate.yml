@@ -1,0 +1,29 @@
+name: Tasks
+on:
+  pull_request:
+    paths: ['task-gate/**', '.github/workflows/task-gate.yml']
+permissions:
+  contents: read
+jobs:
+  attempts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        threshold: ['', '--require 0.9', '--require 0.5']
+    defaults:
+      run:
+        working-directory: task-gate
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: '3.13'
+      - run: pip install poisson-tasks==0.6.1
+      - run: poisson-tasks init --yes --no-check-key --own-file tools.json --own-name acme --own-read get_order --own-read search_orders --own-read list_channels --own-flow get_order.id:refund_order.order_id
+      - run: poisson-tasks test --agent 'python agent.py' --junit results.xml ${{ matrix.threshold }}
+      - if: always()
+        run: cat results.xml
