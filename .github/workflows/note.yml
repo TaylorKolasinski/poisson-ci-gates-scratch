@@ -1,0 +1,12 @@
+name: note
+on: pull_request
+permissions:
+  pull-requests: write
+jobs:
+  note:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 75 && gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "A note from another workflow, run $GITHUB_RUN_ID."
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
