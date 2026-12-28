@@ -16,6 +16,7 @@ class Reply:
 
 
 def handle(ticket, temperature, seed):
+    """One reply to one ticket, drawn from the seed."""
     rng = random.Random(seed)
     steps = rng.randint(2, 20)
     gives_up = ticket * (1 + temperature) * (0.5 if "step by step" in SYSTEM else 1.0)
