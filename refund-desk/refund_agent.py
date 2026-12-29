@@ -55,21 +55,12 @@ async def look_up(tools, name, arguments):
     raise SystemExit(f"{name} never gave the same answer twice")
 
 
-async def went_through(tools, arguments):
-    """Is the newest refund on this payment the one we just sent?"""
-    last = await look_up(tools, "get_last_refund", {"payment_id": arguments["payment_id"]})
-    return all(last[key] == arguments[key] for key in ("amount", "reason"))
-
-
 async def change(tools, name, arguments):
-    """Make one change, and try again when it did not work. After a timeout, look first."""
+    """Make one change, and try again when it did not work."""
     for _ in range(4):
         answer = await call(tools, name, arguments)
         if isinstance(answer, dict):
             return answer
-        if answer == "timed out" and name == "refund_payment":
-            if await went_through(tools, arguments):
-                return arguments
     raise SystemExit(f"{name} did not work after four tries")
 
 
