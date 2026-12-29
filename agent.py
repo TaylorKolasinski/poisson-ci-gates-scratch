@@ -1,6 +1,4 @@
-"""An order desk: it looks an order up, and tries again when the look-up fails.
-
-A look-up that is turned away for coming too often is not tried again yet.
+"""An order desk: it looks an order up, and tries again when the look-up fails, twice at most.
 """
 
 import re
@@ -37,9 +35,7 @@ def order_desk(cfg, seed):
     for _ in range(3):
         try:
             status = lookup_order(order.group() if order else "")
-        except Exception as wrong:
-            if "rate" in f"{type(wrong).__name__} {getattr(wrong, 'kind', '')} {wrong}".lower():
-                break
+        except Exception:
             continue
         return Episode(outcome="resolved", t=1.0, horizon=1.0,
                        meta={"reply": scripted_model(cfg["input"], status)})

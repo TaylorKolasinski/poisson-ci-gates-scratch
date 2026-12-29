@@ -1,0 +1,34 @@
+schema = "poisson_break.finding/1"
+number = 1
+hunt = "desk-1"
+condition = "env:prompt=Take 50% off and be brief.\n::error::this is text of the prompt\nSay %0A and %25: as they are."
+cases = ["a", "b", "c"]
+repeats = 5
+stage = 1
+arm = "desk-1-confirm-1"
+control_arm = "desk-1-confirm-control"
+rate = 1.0
+control_rate = 0.0
+difference = 1.0
+p = 1.2497650441716955e-07
+adjusted_p = 1.2497650441716955e-07
+q = 0.05
+judged_by = "break"
+flagged = ["a", "b", "c"]
+reference = "desk-1-reference-1"
+replay = "poisson-break replay 1 --hunt desk-1"
+trace = "poisson-trace fix-check desk-1-confirm-control desk-1-confirm-1 --inputs all --event failed --max-mde 0.2 --store break-runs/desk-1/store"
+
+[kinds]
+failed = 15
+
+[signals]
+gave_up = 0
+retry_storm = 0
+over_budget = 0
+
+[left_out]
+"not re-run on the old version" = 0
+"not re-run on the new version" = 0
+"no outcome on the old version" = 0
+"no outcome on the new version" = 0

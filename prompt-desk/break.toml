@@ -1,0 +1,22 @@
+version = 1
+
+[target]
+kind = "rollout"
+entry = "agent:desk"
+cases = "cases.jsonl"
+
+[tools]
+lookup = { class = "read", at = "agent:lookup" }
+
+[fails]
+outcomes = ["unresolved"]
+
+[vary]
+tools = []
+inputs = []
+
+[vary.env]
+prompt = ["Take 50% off and be brief.\n::error::this is text of the prompt\nSay %0A and %25: as they are."]
+
+[search]
+runs = 40
