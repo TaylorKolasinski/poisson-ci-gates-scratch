@@ -16,6 +16,7 @@ def reserve(ledger, item, quantity, bin_id):
 
 
 def pack(cfg, seed):
+    """Assign an available bin for a packing request."""
     item, count = cfg["input"].split()
     quantity = int(count)
     try:
