@@ -4,7 +4,7 @@ import asyncio
 import orders
 from poisson_prove import Episode
 
-TRIES = 1
+TRIES = 3
 
 
 async def look_up(order):
