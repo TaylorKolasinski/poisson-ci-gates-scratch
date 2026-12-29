@@ -33,7 +33,7 @@ max_difference = 0.20
 q = 0.05
 
 [limits]
-hours = 2
+hours = 0.000001
 
 [output]
 folder = "break-runs"
