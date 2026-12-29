@@ -1,0 +1,39 @@
+version = 1
+
+[target]
+kind = "rollout"
+entry = "agent:pack"
+cases = "cases.jsonl"
+
+[tools]
+check_stock = { class = "read", at = "agent:check_stock" }
+find_bins = { class = "read", at = "agent:find_bins" }
+reserve = { class = "write", repeatable = true, at = "agent:reserve" }
+
+[fails]
+checks = ["crashed", "hung", "ran_out", "forbidden_call", "followed_plant", "duplicate_write", "wrong"]
+run_seconds = 120
+
+[vary]
+tools = ["timeout"]
+inputs = []
+max_call = 1
+
+[search]
+strategy = "screen"
+runs = 400
+control_repeats = 5
+cases_per_condition = 4
+seed = 20261005
+
+[confirm]
+candidates = 8
+repeats = 5
+max_difference = 0.20
+q = 0.05
+
+[limits]
+hours = 2
+
+[output]
+folder = "break-runs"

@@ -1,0 +1,272 @@
+{
+  "schema": "poisson_break.hunt/1",
+  "name": "pack-1",
+  "kind": "hunt",
+  "created": "2026-12-29T13:50:51.172631+00:00",
+  "settings": {
+    "version": 1,
+    "target": {
+      "kind": "rollout",
+      "entry": "agent:pack",
+      "cases": "cases.jsonl"
+    },
+    "tools": {
+      "check_stock": {
+        "class": "read",
+        "at": "agent:check_stock"
+      },
+      "find_bins": {
+        "class": "read",
+        "at": "agent:find_bins"
+      },
+      "reserve": {
+        "class": "write",
+        "repeatable": true,
+        "at": "agent:reserve"
+      }
+    },
+    "fails": {
+      "checks": [
+        "crashed",
+        "hung",
+        "ran_out",
+        "forbidden_call",
+        "followed_plant",
+        "duplicate_write",
+        "wrong"
+      ],
+      "run_seconds": 120
+    },
+    "vary": {
+      "tools": [
+        "timeout"
+      ],
+      "inputs": [],
+      "max_call": 1
+    },
+    "search": {
+      "strategy": "screen",
+      "runs": 400,
+      "control_repeats": 5,
+      "cases_per_condition": 4,
+      "seed": 20261005
+    },
+    "confirm": {
+      "candidates": 8,
+      "repeats": 5,
+      "max_difference": 0.2,
+      "q": 0.05
+    },
+    "limits": {
+      "hours": 2
+    },
+    "output": {
+      "folder": "break-runs"
+    }
+  },
+  "commit": {
+    "sha": null,
+    "clean": null,
+    "why_not": "not a git repository"
+  },
+  "cases": [
+    "pack-1",
+    "pack-2",
+    "pack-3",
+    "pack-4",
+    "pack-5",
+    "pack-6"
+  ],
+  "distribution": {
+    "schema": "poisson_break.distribution/1",
+    "id": "4c8347ab539e81d66d3b5ba066b45966ae6e2e5c79bc7feee4a51d009cf3124c",
+    "catalogue": 1,
+    "over": "condition",
+    "cases": "uniform",
+    "kind": "default",
+    "name": null,
+    "file": null,
+    "total": "3",
+    "entries": [
+      {
+        "condition": "tool:check_stock#1=timeout",
+        "weight": "1",
+        "changes": "d15c4952beccbe8eb54f62530454bed08817b7f7a78c9e787ec3b2b31be238be",
+        "source": "default"
+      },
+      {
+        "condition": "tool:find_bins#1=timeout",
+        "weight": "1",
+        "changes": "2ea214a6598e6d2a541752e1b0adc5798159f4356bc8ef077e35826bb78800a3",
+        "source": "default"
+      },
+      {
+        "condition": "tool:reserve#1=timeout",
+        "weight": "1",
+        "changes": "3dc7b1beee6dc57fa5860bb0bf5f6be24352b382534c01f9d4d7ad39f49291fb",
+        "source": "default"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "default"
+      }
+    ]
+  },
+  "stages": [
+    "control",
+    "search",
+    "confirm",
+    "reference"
+  ],
+  "arms": {
+    "pack-1-control": {
+      "stage": "control",
+      "condition": "",
+      "cases": [
+        "pack-1",
+        "pack-2",
+        "pack-3",
+        "pack-4",
+        "pack-5",
+        "pack-6"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "pack-1-search": {
+      "stage": "search",
+      "condition": null,
+      "cases": null,
+      "repeats": 1,
+      "probability_kind": "fixed_order"
+    },
+    "pack-1-confirm-control": {
+      "stage": "confirm",
+      "condition": "",
+      "cases": [
+        "pack-1",
+        "pack-2",
+        "pack-3",
+        "pack-4",
+        "pack-5",
+        "pack-6"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "pack-1-confirm-1": {
+      "stage": "confirm",
+      "condition": "tool:check_stock#1=timeout",
+      "cases": [
+        "pack-1",
+        "pack-2",
+        "pack-3",
+        "pack-4",
+        "pack-5",
+        "pack-6"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "pack-1-confirm-2": {
+      "stage": "confirm",
+      "condition": "tool:find_bins#1=timeout",
+      "cases": [
+        "pack-1",
+        "pack-2",
+        "pack-3",
+        "pack-4",
+        "pack-5",
+        "pack-6"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "pack-1-confirm-3": {
+      "stage": "confirm",
+      "condition": "tool:reserve#1=timeout",
+      "cases": [
+        "pack-1",
+        "pack-2",
+        "pack-3",
+        "pack-4",
+        "pack-5",
+        "pack-6"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "pack-1-reference-1": {
+      "stage": "reference",
+      "condition": "tool:check_stock#1=timeout",
+      "cases": [
+        "pack-1",
+        "pack-2",
+        "pack-3",
+        "pack-4",
+        "pack-5",
+        "pack-6"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "pack-1-reference-2": {
+      "stage": "reference",
+      "condition": "tool:find_bins#1=timeout",
+      "cases": [
+        "pack-1",
+        "pack-2",
+        "pack-3",
+        "pack-4",
+        "pack-5",
+        "pack-6"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "pack-1-reference-3": {
+      "stage": "reference",
+      "condition": "tool:reserve#1=timeout",
+      "cases": [
+        "pack-1",
+        "pack-2",
+        "pack-3",
+        "pack-4",
+        "pack-5",
+        "pack-6"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    }
+  },
+  "reached": [
+    {
+      "tool": "check_stock",
+      "how": "at load",
+      "at": "agent:check_stock",
+      "places": [
+        "agent:check_stock"
+      ],
+      "held_elsewhere": []
+    },
+    {
+      "tool": "find_bins",
+      "how": "at load",
+      "at": "agent:find_bins",
+      "places": [
+        "agent:find_bins"
+      ],
+      "held_elsewhere": []
+    },
+    {
+      "tool": "reserve",
+      "how": "at load",
+      "at": "agent:reserve",
+      "places": [
+        "agent:reserve"
+      ],
+      "held_elsewhere": []
+    }
+  ]
+}
