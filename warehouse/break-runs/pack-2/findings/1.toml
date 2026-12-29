@@ -1,0 +1,34 @@
+schema = "poisson_break.finding/1"
+number = 1
+hunt = "pack-2"
+condition = "tool:reserve#1=timeout"
+cases = ["pack-1", "pack-2", "pack-3", "pack-4", "pack-5", "pack-6"]
+repeats = 5
+stage = 1
+arm = "pack-2-confirm-1"
+control_arm = "pack-2-confirm-control"
+rate = 1.0
+control_rate = 0.0
+difference = 1.0
+p = 7.809563328167399e-15
+adjusted_p = 7.809563328167399e-15
+q = 0.05
+judged_by = "break"
+flagged = ["pack-5", "pack-4", "pack-1", "pack-6", "pack-3", "pack-2"]
+reference = "pack-2-reference-1"
+replay = "poisson-break replay 1 --hunt pack-2"
+trace = "poisson-trace fix-check pack-2-confirm-control pack-2-confirm-1 --inputs all --event failed --max-mde 0.2 --store break-runs/pack-2/store"
+
+[kinds]
+crashed = 30
+
+[signals]
+gave_up = 30
+retry_storm = 0
+over_budget = 0
+
+[left_out]
+"not re-run on the old version" = 0
+"not re-run on the new version" = 0
+"no outcome on the old version" = 0
+"no outcome on the new version" = 0
