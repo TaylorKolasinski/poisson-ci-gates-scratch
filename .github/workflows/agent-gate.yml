@@ -1,0 +1,49 @@
+name: Agent gate
+
+on:
+  pull_request:
+    paths: ['refund-desk/**', '.github/workflows/agent-gate.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  agent-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97  # v7.0.0
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: |
+          # Add == and the version you use: a later one can make other tasks.
+          pip install poisson-tasks
+          python -m poisson_tasks.fetch_encoding
+          # Then what your agent needs, such as: pip install -r requirements.txt
+      - name: Test the agent
+        env:
+          AGENT: python refund-desk/refund_agent.py
+          # A key your agent needs goes here: OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          code=0
+          poisson-tasks test --config refund-desk/tasks.toml --agent "$AGENT" --jobs 4 --junit results.xml > result.txt || code=$?
+          cat result.txt
+          { echo '```'; cat result.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 4 ]; then
+            why=$(awk '/^failed  / { sub(/^failed  /, ""); printf "%s", $0 }
+                       /^  [a-z]+:[^ ]+ .* passed ·/ { printf "; %s %s of %s passed", $1, $2, $4 }' result.txt)
+            echo "::error title=Agent gate::$why"
+          elif [ "$code" -ne 0 ]; then
+            echo "::error title=Agent gate::poisson-tasks test ended with exit $code, and this step's log says why"
+          fi
+          exit "$code"
+      - name: Keep the JUnit file
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: junit
+          path: results.xml
