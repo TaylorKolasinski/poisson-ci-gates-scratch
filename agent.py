@@ -18,10 +18,7 @@ def reserve(ledger, item, quantity, bin_id):
 def pack(cfg, seed):
     item, count = cfg["input"].split()
     quantity = int(count)
-    try:
-        stock = check_stock(item)
-    except TimeoutError:
-        stock = check_stock(item)
+    stock = check_stock(item)
     if quantity > stock:
         return Episode(outcome="short", t=1.0, horizon=1.0)
     try:
