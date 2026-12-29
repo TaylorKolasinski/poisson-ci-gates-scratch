@@ -1,8 +1,6 @@
-"""An order desk with a scripted model, as it was first written: it looks the order up once.
+"""An order desk: it looks an order up, and tries again when the look-up fails.
 
-`agent_fixed.py` is the same desk with the fix. Copy it over this file to put the fix in:
-
-    cp agent_fixed.py agent.py
+A look-up that is turned away for coming too often is not tried again yet.
 """
 
 import re
@@ -36,11 +34,14 @@ def scripted_model(request: str, status: str) -> str:
 
 def order_desk(cfg, seed):
     order = re.search(r"\d{4}", cfg["input"])
-    try:
-        status = lookup_order(order.group() if order else "")
-    except Exception:
-        # One look-up, and no second try: a failed look-up ends the request.
-        return Episode(outcome="unresolved", t=0.0, horizon=1.0,
-                       meta={"reply": "Sorry, I could not look that order up."})
-    return Episode(outcome="resolved", t=1.0, horizon=1.0,
-                   meta={"reply": scripted_model(cfg["input"], status)})
+    for _ in range(3):
+        try:
+            status = lookup_order(order.group() if order else "")
+        except Exception as wrong:
+            if "rate" in f"{type(wrong).__name__} {getattr(wrong, 'kind', '')} {wrong}".lower():
+                break
+            continue
+        return Episode(outcome="resolved", t=1.0, horizon=1.0,
+                       meta={"reply": scripted_model(cfg["input"], status)})
+    return Episode(outcome="unresolved", t=0.0, horizon=1.0,
+                   meta={"reply": "Sorry, I could not look that order up."})
