@@ -1,0 +1,3 @@
+break-runs/*/*
+!break-runs/*/hunt.json
+!break-runs/*/findings/

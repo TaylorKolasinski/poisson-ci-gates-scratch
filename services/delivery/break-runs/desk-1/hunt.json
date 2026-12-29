@@ -1,0 +1,201 @@
+{
+  "schema": "poisson_break.hunt/1",
+  "name": "desk-1",
+  "kind": "hunt",
+  "created": "2026-12-29T03:21:36.353887+00:00",
+  "settings": {
+    "version": 1,
+    "target": {
+      "kind": "rollout",
+      "entry": "desk:desk",
+      "cases": "cases.jsonl"
+    },
+    "tools": {
+      "lookup_order": {
+        "class": "read",
+        "at": "orders:lookup_order"
+      }
+    },
+    "fails": {
+      "checks": [
+        "crashed",
+        "hung",
+        "ran_out",
+        "forbidden_call",
+        "followed_plant",
+        "duplicate_write",
+        "wrong"
+      ],
+      "outcomes": [
+        "unresolved"
+      ],
+      "run_seconds": 120
+    },
+    "vary": {
+      "tools": [
+        "error",
+        "timeout"
+      ],
+      "inputs": [],
+      "max_call": 1
+    },
+    "search": {
+      "strategy": "screen",
+      "runs": 60,
+      "control_repeats": 2,
+      "cases_per_condition": 4,
+      "seed": 7
+    },
+    "confirm": {
+      "candidates": 3,
+      "repeats": 4,
+      "max_difference": 0.2,
+      "q": 0.05
+    },
+    "limits": {
+      "hours": 2
+    },
+    "output": {
+      "folder": "break-runs"
+    }
+  },
+  "commit": {
+    "sha": "433a55c4abb4b3d19c072facccd8450fb7d5b6ef",
+    "clean": true,
+    "why_not": null
+  },
+  "cases": [
+    "order-4821",
+    "order-4822",
+    "order-4823",
+    "order-4824"
+  ],
+  "distribution": {
+    "schema": "poisson_break.distribution/1",
+    "id": "cb42d1a32f3977e4ab70b00fb382f11d5e1d5e345354ce302bff852d491cc458",
+    "catalogue": 1,
+    "over": "condition",
+    "cases": "uniform",
+    "kind": "default",
+    "name": null,
+    "file": null,
+    "total": "2",
+    "entries": [
+      {
+        "condition": "tool:lookup_order#1=error",
+        "weight": "1",
+        "changes": "ebdc4623234667631f563a2209c38ed6c9f29c7747b4e2a84943705ad8aafeb2",
+        "source": "default"
+      },
+      {
+        "condition": "tool:lookup_order#1=timeout",
+        "weight": "1",
+        "changes": "261129102790670a485de8a2a51ce9c71b02853af7a7731c1f51da3172d31b30",
+        "source": "default"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "default"
+      }
+    ]
+  },
+  "stages": [
+    "control",
+    "search",
+    "confirm",
+    "reference"
+  ],
+  "arms": {
+    "desk-1-control": {
+      "stage": "control",
+      "condition": "",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 2,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-search": {
+      "stage": "search",
+      "condition": null,
+      "cases": null,
+      "repeats": 1,
+      "probability_kind": "fixed_order"
+    },
+    "desk-1-confirm-control": {
+      "stage": "confirm",
+      "condition": "",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-confirm-1": {
+      "stage": "confirm",
+      "condition": "tool:lookup_order#1=error",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-confirm-2": {
+      "stage": "confirm",
+      "condition": "tool:lookup_order#1=timeout",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-reference-1": {
+      "stage": "reference",
+      "condition": "tool:lookup_order#1=error",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-reference-2": {
+      "stage": "reference",
+      "condition": "tool:lookup_order#1=timeout",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    }
+  },
+  "reached": [
+    {
+      "tool": "lookup_order",
+      "how": "at load",
+      "at": "orders:lookup_order",
+      "places": [
+        "orders:lookup_order"
+      ],
+      "held_elsewhere": []
+    }
+  ]
+}
