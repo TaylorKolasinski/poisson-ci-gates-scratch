@@ -14,4 +14,6 @@ jobs:
           python-version: "3.12"
       # What your agent needs to run. If the repository is a Python package: pip install poisson-break .
       - run: pip install "poisson-break @ git+https://github.com/poisson-labs/break@c791413864f9c34537376565d6c2a07b19e43a28"
-      - run: poisson-break recheck --yes --fixed --except 3
+      - run: poisson-break recheck --yes --fixed --except 1 --json > ../result.json
+        working-directory: prompt-desk
+      - run: python -m json.tool result.json

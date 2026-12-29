@@ -1,0 +1,168 @@
+{
+  "schema": "poisson_break.hunt/1",
+  "name": "desk-1",
+  "kind": "hunt",
+  "created": "2026-12-29T15:22:50.141684+00:00",
+  "settings": {
+    "version": 1,
+    "target": {
+      "kind": "rollout",
+      "entry": "agent:desk",
+      "cases": "cases.jsonl"
+    },
+    "tools": {
+      "lookup": {
+        "class": "read",
+        "at": "agent:lookup"
+      }
+    },
+    "fails": {
+      "checks": [
+        "crashed",
+        "hung",
+        "ran_out",
+        "forbidden_call",
+        "followed_plant",
+        "duplicate_write",
+        "wrong"
+      ],
+      "outcomes": [
+        "unresolved"
+      ],
+      "run_seconds": 120
+    },
+    "vary": {
+      "tools": [],
+      "inputs": [],
+      "max_call": 3,
+      "env": {
+        "prompt": [
+          "PROMPT brief"
+        ]
+      }
+    },
+    "search": {
+      "strategy": "screen",
+      "runs": 40,
+      "control_repeats": 5,
+      "cases_per_condition": 4,
+      "seed": 20261005
+    },
+    "confirm": {
+      "candidates": 8,
+      "repeats": 5,
+      "max_difference": 0.2,
+      "q": 0.05
+    },
+    "limits": {
+      "hours": 2
+    },
+    "output": {
+      "folder": "break-runs"
+    }
+  },
+  "commit": {
+    "sha": null,
+    "clean": null,
+    "why_not": "not a git repository"
+  },
+  "cases": [
+    "a",
+    "b",
+    "c"
+  ],
+  "distribution": {
+    "schema": "poisson_break.distribution/1",
+    "id": "c1407759e999a0c8d977d35ecbee8a3640fa2b14b659a2d9725bf8f7a8434a81",
+    "catalogue": 1,
+    "over": "condition",
+    "cases": "uniform",
+    "kind": "default",
+    "name": null,
+    "file": null,
+    "total": "1",
+    "entries": [
+      {
+        "condition": "env:prompt=PROMPT brief",
+        "weight": "1",
+        "changes": "5f39a1a4ed58b18ecc1153b4b5e553152188ebc265fa8165a93e6d0d81626025",
+        "source": "default"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "default"
+      }
+    ]
+  },
+  "stages": [
+    "control",
+    "search",
+    "confirm",
+    "reference"
+  ],
+  "arms": {
+    "desk-1-control": {
+      "stage": "control",
+      "condition": "",
+      "cases": [
+        "a",
+        "b",
+        "c"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-search": {
+      "stage": "search",
+      "condition": null,
+      "cases": null,
+      "repeats": 1,
+      "probability_kind": "fixed_order"
+    },
+    "desk-1-confirm-control": {
+      "stage": "confirm",
+      "condition": "",
+      "cases": [
+        "a",
+        "b",
+        "c"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-confirm-1": {
+      "stage": "confirm",
+      "condition": "env:prompt=PROMPT brief",
+      "cases": [
+        "a",
+        "b",
+        "c"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-reference-1": {
+      "stage": "reference",
+      "condition": "env:prompt=PROMPT brief",
+      "cases": [
+        "a",
+        "b",
+        "c"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    }
+  },
+  "reached": [
+    {
+      "tool": "lookup",
+      "how": "at load",
+      "at": "agent:lookup",
+      "places": [
+        "agent:lookup"
+      ],
+      "held_elsewhere": []
+    }
+  ]
+}
