@@ -7,7 +7,7 @@ def check_stock(item):
     return {"bolts": 20, "clips": 8, "pins": 15}[item]
 
 
-def find_bins(quantity):
+def locate_bins(quantity):
     return ["A", "B"] if quantity <= 4 else ["C", "D"]
 
 
@@ -25,9 +25,9 @@ def pack(cfg, seed):
     if quantity > stock:
         return Episode(outcome="short", t=1.0, horizon=1.0)
     try:
-        options = find_bins(quantity)
+        options = locate_bins(quantity)
     except TimeoutError:
-        options = find_bins(quantity)
+        options = locate_bins(quantity)
     bin_id = Random(seed).choice(options)
     ledger = {}
     reserve(ledger, item, quantity, bin_id)

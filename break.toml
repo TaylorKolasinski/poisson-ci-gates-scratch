@@ -7,7 +7,7 @@ cases = "cases.jsonl"
 
 [tools]
 check_stock = { class = "read", at = "agent:check_stock" }
-find_bins = { class = "read", at = "agent:find_bins" }
+locate_bins = { class = "read", at = "agent:locate_bins" }
 reserve = { class = "write", repeatable = true, at = "agent:reserve" }
 
 [fails]
