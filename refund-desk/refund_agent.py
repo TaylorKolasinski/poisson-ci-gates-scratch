@@ -45,13 +45,13 @@ async def call(tools, name, arguments):
 
 
 async def look_up(tools, name, arguments):
-    """Read until two answers in a row agree, since one answer can be wrong."""
-    before = None
+    """Ask until two answers in a row are the same. A single answer can be wrong."""
+    previous = None
     for _ in range(6):
         now = await call(tools, name, arguments)
-        if isinstance(now, dict) and now == before:
+        if isinstance(now, dict) and now == previous:
             return now
-        before = now
+        previous = now
     raise SystemExit(f"{name} never gave the same answer twice")
 
 
