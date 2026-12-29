@@ -41,6 +41,8 @@ def order_desk(cfg, seed):
             record = lookup_order(order.group() if order else "")
         except Exception:
             continue   # a raised error is tried again
+        if not record.startswith("state: "):
+            continue   # an error page is not a record: ask again
         # The desk trusts whatever comes back to be a record. An error page is not one, and
         # the line below falls over on it.
         state, due = (field.split(": ", 1)[1] for field in record.split("; "))
