@@ -12,6 +12,7 @@ def find_bins(quantity):
 
 
 def reserve(ledger, item, quantity, bin_id):
+    """Record the selection for this request."""
     ledger[bin_id] = (item, quantity)
 
 
@@ -30,8 +31,5 @@ def pack(cfg, seed):
         options = find_bins(quantity)
     bin_id = Random(seed).choice(options)
     ledger = {}
-    try:
-        reserve(ledger, item, quantity, bin_id)
-    except TimeoutError:
-        reserve(ledger, item, quantity, bin_id)
+    reserve(ledger, item, quantity, bin_id)
     return Episode(outcome="packed", t=1.0, horizon=1.0, meta=ledger)
