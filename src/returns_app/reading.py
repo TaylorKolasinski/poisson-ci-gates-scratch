@@ -1,7 +1,7 @@
 """Reads one order from the order system."""
 from returns_app import orders
 
-TRIES = 1
+TRIES = 3
 
 
 def read_order(order):
