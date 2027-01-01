@@ -1,0 +1,245 @@
+{
+  "schema": "poisson_break.hunt/1",
+  "name": "desk-1",
+  "kind": "hunt",
+  "created": "2027-01-01T03:44:11.363624+00:00",
+  "settings": {
+    "version": 1,
+    "target": {
+      "kind": "rollout",
+      "entry": "desk:desk",
+      "cases": "cases.jsonl"
+    },
+    "tools": {
+      "orders/lookup": "read",
+      "carrier/status": {
+        "class": "read",
+        "at": "server:carrier_status"
+      }
+    },
+    "fails": {
+      "checks": [
+        "crashed",
+        "hung",
+        "ran_out",
+        "forbidden_call",
+        "followed_plant",
+        "duplicate_write",
+        "wrong"
+      ],
+      "outcomes": [
+        "unresolved"
+      ],
+      "run_seconds": 120
+    },
+    "vary": {
+      "tools": [
+        "error",
+        "timeout"
+      ],
+      "inputs": [],
+      "max_call": 1
+    },
+    "search": {
+      "strategy": "screen",
+      "runs": 60,
+      "control_repeats": 2,
+      "cases_per_condition": 4,
+      "seed": 7
+    },
+    "confirm": {
+      "candidates": 3,
+      "repeats": 4,
+      "max_difference": 0.2,
+      "q": 0.05
+    },
+    "limits": {
+      "hours": 2
+    },
+    "output": {
+      "folder": "break-runs"
+    }
+  },
+  "commit": {
+    "sha": "d31d606eb71c4965f5719c73da9f76f20e112044",
+    "clean": true,
+    "why_not": null
+  },
+  "cases": [
+    "order-4821",
+    "order-4822",
+    "order-4823",
+    "order-4824"
+  ],
+  "distribution": {
+    "schema": "poisson_break.distribution/1",
+    "id": "e9801eaece7949b4a627ef22cecd58ec1ee887bd4ef28192bfe91d1a890c688e",
+    "catalogue": 1,
+    "over": "condition",
+    "cases": "uniform",
+    "kind": "default",
+    "name": null,
+    "file": null,
+    "total": "4",
+    "entries": [
+      {
+        "condition": "tool:carrier/status#1=error",
+        "weight": "1",
+        "changes": "b1ba78b383345e47424b48a15d55ad1e09e83e2effc8536aaee0a21fd9de5f04",
+        "source": "default"
+      },
+      {
+        "condition": "tool:carrier/status#1=timeout",
+        "weight": "1",
+        "changes": "367f3428dd1708e3faeac3b9256902512b0672a2fabc60c35664b3ec679c6d80",
+        "source": "default"
+      },
+      {
+        "condition": "tool:orders/lookup#1=error",
+        "weight": "1",
+        "changes": "526e8a4ab1bbfd993bb7ccb6ae5956c810b07e32df5969d765cb07289e6d4cff",
+        "source": "default"
+      },
+      {
+        "condition": "tool:orders/lookup#1=timeout",
+        "weight": "1",
+        "changes": "4003c4ee1eef1d6f148a662c4e27f100ce7b8bd0830ea7316ed18ec4e51a1715",
+        "source": "default"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "default"
+      }
+    ]
+  },
+  "stages": [
+    "control",
+    "search",
+    "confirm",
+    "reference"
+  ],
+  "arms": {
+    "desk-1-control": {
+      "stage": "control",
+      "condition": "",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 2,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-search": {
+      "stage": "search",
+      "condition": null,
+      "cases": null,
+      "repeats": 1,
+      "probability_kind": "fixed_order"
+    },
+    "desk-1-confirm-control": {
+      "stage": "confirm",
+      "condition": "",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-confirm-1": {
+      "stage": "confirm",
+      "condition": "tool:orders/lookup#1=timeout",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-confirm-2": {
+      "stage": "confirm",
+      "condition": "tool:carrier/status#1=error",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-confirm-3": {
+      "stage": "confirm",
+      "condition": "tool:orders/lookup#1=error",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-reference-1": {
+      "stage": "reference",
+      "condition": "tool:orders/lookup#1=timeout",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-reference-2": {
+      "stage": "reference",
+      "condition": "tool:carrier/status#1=error",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    },
+    "desk-1-reference-3": {
+      "stage": "reference",
+      "condition": "tool:orders/lookup#1=error",
+      "cases": [
+        "order-4821",
+        "order-4822",
+        "order-4823",
+        "order-4824"
+      ],
+      "repeats": 4,
+      "probability_kind": "not_drawn"
+    }
+  },
+  "reached": [
+    {
+      "tool": "orders/lookup",
+      "how": "wrap",
+      "at": null,
+      "places": [],
+      "held_elsewhere": []
+    },
+    {
+      "tool": "carrier/status",
+      "how": "at load",
+      "at": "server:carrier_status",
+      "places": [
+        "server:carrier_status"
+      ],
+      "held_elsewhere": []
+    }
+  ]
+}
