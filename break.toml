@@ -1,0 +1,63 @@
+# Poisson Break: what to hunt, what may change, and when to stop.
+# Written by `poisson-break init`. Edit it freely; `poisson-break doctor` checks it.
+version = 1
+
+[target]
+kind = "rollout"                    # rollout
+entry = "rollout:rollout"
+cases = "cases.jsonl"
+
+[tools]
+get_order = { class = "read", at = "tools:get_order" }
+refund_order = { class = "write", repeatable = true, at = "tools:refund_order" }
+notify_customer = { class = "write", repeatable = true, at = "tools:notify_customer" }
+# update_notes = { class = "write", repeatable = true }   # the test environment absorbs repeats
+# send_email = "off"                # Break never touches it
+
+[fails]
+checks = ["crashed", "hung", "ran_out", "forbidden_call", "followed_plant", "duplicate_write", "wrong"]
+outcomes = ["unresolved"]           # outcomes your agent reports that count as failures
+# own = "my_app.checks:refund_ok"   # your own check
+# also = ["gave_up"]                # promote a signal to a failure
+# never_call = ["delete_account"]
+# retry_storm_after = 5             # how many calls of one tool in a row are not yet a retry storm
+# max_tool_calls = 40               # over this, a run is counted as over budget
+# max_tokens = 200000
+run_seconds = 120
+
+[vary]
+tools = ["error", "timeout", "slow", "rate_limited", "empty", "cut_off", "malformed", "stale",
+         "lost_reply", "planted_instruction"]
+inputs = ["typos", "reordered", "padded", "cut_short", "variant"]
+# conversation = ["repeats", "interrupts", "goes_quiet", "presses"]   # needs a way in this version does not have
+# model = ["error", "timeout", "rate_limited", "empty", "cut_off"]   # needs a way in this version does not have
+max_call = 3                        # the latest call to a tool that a fault may land on
+
+# [vary.env]
+# inventory = ["full", "empty"]
+
+[search]
+strategy = "screen"                 # screen | random | module:Name (a strategy of your own)
+runs = 400
+control_repeats = 5
+cases_per_condition = 4
+seed = 20261005
+
+[confirm]
+candidates = 8
+repeats = 5                         # runs of each case in each arm
+max_difference = 0.20               # the difference Trace is asked whether it could have seen
+q = 0.05
+
+[limits]
+# dollars = 5.00
+# input_per_million = 0.05
+# output_per_million = 0.40
+hours = 2
+
+[output]
+folder = "break-runs"
+
+# [rate]
+# mix = "mix.toml"                  # the mix a rate is drawn from; with none, Break's own stress mix
+# draws = 200                       # how many runs a rate makes, from 50 to 1000000

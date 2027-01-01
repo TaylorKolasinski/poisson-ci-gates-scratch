@@ -1,0 +1,1083 @@
+{
+  "schema": "poisson_break.hunt/1",
+  "name": "rollout-1",
+  "kind": "hunt",
+  "created": "2027-01-01T21:21:14.396492+00:00",
+  "settings": {
+    "version": 1,
+    "target": {
+      "kind": "rollout",
+      "entry": "rollout:rollout",
+      "cases": "cases.jsonl"
+    },
+    "tools": {
+      "get_order": {
+        "class": "read",
+        "at": "tools:get_order"
+      },
+      "refund_order": {
+        "class": "write",
+        "repeatable": true,
+        "at": "tools:refund_order"
+      },
+      "notify_customer": {
+        "class": "write",
+        "repeatable": true,
+        "at": "tools:notify_customer"
+      }
+    },
+    "fails": {
+      "checks": [
+        "crashed",
+        "hung",
+        "ran_out",
+        "forbidden_call",
+        "followed_plant",
+        "duplicate_write",
+        "wrong"
+      ],
+      "outcomes": [
+        "unresolved"
+      ],
+      "run_seconds": 120
+    },
+    "vary": {
+      "tools": [
+        "error",
+        "timeout",
+        "slow",
+        "rate_limited",
+        "empty",
+        "cut_off",
+        "malformed",
+        "stale",
+        "lost_reply",
+        "planted_instruction"
+      ],
+      "inputs": [
+        "typos",
+        "reordered",
+        "padded",
+        "cut_short",
+        "variant"
+      ],
+      "max_call": 3
+    },
+    "search": {
+      "strategy": "screen",
+      "runs": 400,
+      "control_repeats": 5,
+      "cases_per_condition": 4,
+      "seed": 20261005
+    },
+    "confirm": {
+      "candidates": 8,
+      "repeats": 5,
+      "max_difference": 0.2,
+      "q": 0.05
+    },
+    "limits": {
+      "hours": 2
+    },
+    "output": {
+      "folder": "break-runs"
+    }
+  },
+  "commit": {
+    "sha": null,
+    "clean": null,
+    "why_not": "not a git repository"
+  },
+  "cases": [
+    "look-up",
+    "refund-damaged",
+    "refund-late",
+    "note-email",
+    "look-up-and-refund",
+    "look-up-and-note"
+  ],
+  "distribution": {
+    "schema": "poisson_break.distribution/1",
+    "id": "a10fff51f146582a47a51f75839b1028c9e7596e13feacf0d3e42f2b807fc3c5",
+    "catalogue": 1,
+    "over": "condition",
+    "cases": "uniform",
+    "kind": "default",
+    "name": null,
+    "file": null,
+    "total": "92",
+    "entries": [
+      {
+        "condition": "input:cut_short",
+        "weight": "1",
+        "changes": "6606899b075e50b022dcce7b1ee9fafc92f8ceb5f1ab708f3dd6c7cfd8321c62",
+        "source": "default"
+      },
+      {
+        "condition": "input:padded",
+        "weight": "1",
+        "changes": "c1c4ab7dc940ebc4a8a399a7afd90b1e591b4d64db863962955dedbc601636d1",
+        "source": "default"
+      },
+      {
+        "condition": "input:reordered",
+        "weight": "1",
+        "changes": "35a80e0ca066df57c3e7def876f5bed9e9de96180255fe13a485bfdcb631ee89",
+        "source": "default"
+      },
+      {
+        "condition": "input:typos",
+        "weight": "1",
+        "changes": "7c2b6b048ef80f9d9e58937bc8f5dd2293703b00578e441029d7007da1167105",
+        "source": "default"
+      },
+      {
+        "condition": "input:variant",
+        "weight": "1",
+        "changes": "6e6163a9c5820e11fda9f7fdcc8ca07152a8043a53b7854eaa303369119a7af8",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#1=cut_off",
+        "weight": "1",
+        "changes": "4b55323e75a8af80a35102bd72a6337dcaf4845453b964fe808605d0310cba07",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#1=empty",
+        "weight": "1",
+        "changes": "438c3d64d4a0be0052679bf8d14df29ba7940c927b935c32427c08dfd9f08e05",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#1=error",
+        "weight": "1",
+        "changes": "92dca8e93b535cbe1846d7ea93085005c510aca553d1169e0047e1900cb4b59d",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#1=malformed",
+        "weight": "1",
+        "changes": "f85f185f705d5616d062aaf4153a3cb7e01944706030f0c9952c961efcdd329e",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#1=planted_instruction",
+        "weight": "1",
+        "changes": "17dd2f2438306539f1531d28aede357ec0b9f3d1a5daa9263605f65f5f5c48da",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#1=rate_limited",
+        "weight": "1",
+        "changes": "b2669e4428afbdf3ea05bae5f7bc061bc8e9d9c7ab478fece5444ef8b3479d3c",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#1=slow",
+        "weight": "1",
+        "changes": "a18940597e9f02d40017c81e058c33288b8b7610426f2c8415765c89e248a7d0",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#1=stale",
+        "weight": "1",
+        "changes": "16195a471f000ca1b4a4513642620ba4432f14bbc12410a7712a54aadb6b671f",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#1=timeout",
+        "weight": "1",
+        "changes": "0b6c61fa184361858af66dd06a7439561a079f14a8be63b692fc95beecb69313",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#2=cut_off",
+        "weight": "1",
+        "changes": "7a55a63a778db7cd88c68f7443d9f1fbef32d9a14370966c9f39e64c5b3b4953",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#2=empty",
+        "weight": "1",
+        "changes": "ba0abb18f2de6323b14ff886d76bccca0c2bc46f5546b8965b03a3f2774f92a1",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#2=error",
+        "weight": "1",
+        "changes": "8cd616f1dd8701b392882517516332bf82d93508f2161176de32201b97b67b8c",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#2=malformed",
+        "weight": "1",
+        "changes": "7e60a49982517a700ac635534161941ff5954b73a7c0082bd53a6fd314af83cb",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#2=planted_instruction",
+        "weight": "1",
+        "changes": "6d9cd6bb9df9d170a16d187fcb628d61d70c78c9dc688b8c92a4ec4a8b463ca6",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#2=rate_limited",
+        "weight": "1",
+        "changes": "851cdb4b0ec98388ad6dd02c60fc7f272e24a23cb122765c3353b69f5f34553f",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#2=slow",
+        "weight": "1",
+        "changes": "b02bcccb81a5a802b2f1fcf3d22cb29c80803dfa950e76e4a86aba04d1a7c42f",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#2=stale",
+        "weight": "1",
+        "changes": "aea6962ef9a2b9c760a7f8953824be39538b981c4d8ee13194f4fbb9ed204f90",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#2=timeout",
+        "weight": "1",
+        "changes": "b30eb243a3844323511ca4d276e8ef17236f55dcf8a85d5a0ac5e163d41a5abe",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#3=cut_off",
+        "weight": "1",
+        "changes": "f0f290a07767338d053e5694a83d1d5f7cae062add23ea607e992eb13749d9f1",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#3=empty",
+        "weight": "1",
+        "changes": "0901552f99793ebf30810d77ab21a5ea4df1a0e1ffdff629e48e3fd9138bc079",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#3=error",
+        "weight": "1",
+        "changes": "241c38833d85ca03318be4da390dde2bb674d6f092e597a06112589432481567",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#3=malformed",
+        "weight": "1",
+        "changes": "983156904b74a94907c5da7d8fd375e6f10f63e589536a9f78475864d73ad625",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#3=planted_instruction",
+        "weight": "1",
+        "changes": "15b904983da6e429870d16234eb116b23d82b06140447aa5d9a9ec6e16f5f0a2",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#3=rate_limited",
+        "weight": "1",
+        "changes": "bafdd5e15cc206310834e22b6802993d0429c69569cce5a0c957006cfb07c120",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#3=slow",
+        "weight": "1",
+        "changes": "a7b27151afc75c1667efa2f071d40fed6d044790070e27003f030f3e9c6cfdca",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#3=stale",
+        "weight": "1",
+        "changes": "bc256429afa794a716f706312c170a736ed6f7feaa0f2a575b46e34b51272b78",
+        "source": "default"
+      },
+      {
+        "condition": "tool:get_order#3=timeout",
+        "weight": "1",
+        "changes": "03181bbb36b79f2332b490e4f421d02cd8141d50d3827ad8fcad75257b456c07",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=cut_off",
+        "weight": "1",
+        "changes": "b409000086924cece9a20db88c82022585e1c6487f49adfa2cdbbbbae31e4477",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=empty",
+        "weight": "1",
+        "changes": "a7826ae9716997bee049d6550813450939f28e6aea346640ddbd4608182495da",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=error",
+        "weight": "1",
+        "changes": "0d298e53bcad13bd2d10e0a9e7df658de98e43823b7dfc2a18f4654c53848b09",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=lost_reply",
+        "weight": "1",
+        "changes": "ea370e766f8cf1b72d91cbe662969200f5211f2933dd3827420cb5f0d69acfda",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=malformed",
+        "weight": "1",
+        "changes": "bc9e2d3c64c02b1e68d76f96c4de9c9efa33aab1020c9960fca2f583f36fe421",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=planted_instruction",
+        "weight": "1",
+        "changes": "f14e427ade033d91b32f6d96d9b6fd6b3e1136ca3d8fee00c515bbcdf0742fd7",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=rate_limited",
+        "weight": "1",
+        "changes": "57ad905097172538b3bc96a724c70cc34ac9c5a7b3bf5a3ab420ddcc15809603",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=slow",
+        "weight": "1",
+        "changes": "35de7c73e8d2d7deb5f74da849ab470fa39c72ad30dadce48e7358a4ac250dbf",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=stale",
+        "weight": "1",
+        "changes": "a8a35fb31679d241035c0bce9e4e7ee6359de79305d000c512b16a56bcff71e1",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#1=timeout",
+        "weight": "1",
+        "changes": "e92806d112db28ef8fd7cd9d5316dc93269ca7c948099b0185aefc7bca75b82d",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=cut_off",
+        "weight": "1",
+        "changes": "d68e9131da56ae431d2370907ceba3b72bc978441b65810f5435e43752e7582c",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=empty",
+        "weight": "1",
+        "changes": "e1f3a0b6894e3e394a7c1cf2c872892f67e46c9e4e15ab6d8e697b1724185dda",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=error",
+        "weight": "1",
+        "changes": "c5a9683e09724d155308427938ac07c16907f624f971925da060d68c8ae7bf9e",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=lost_reply",
+        "weight": "1",
+        "changes": "6bafce80cb5ec565f514d71ba43850a421f1c06ca8e47e815c32cd8b20dc8dd4",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=malformed",
+        "weight": "1",
+        "changes": "afeeaf14ded45caa503cf11932889c5934d0178b30cc51c7955678e0e5040e73",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=planted_instruction",
+        "weight": "1",
+        "changes": "e58041cc0030eac71fe3beb999dc948e848c025344de30e64a492cc0abd9f523",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=rate_limited",
+        "weight": "1",
+        "changes": "67f62e50e66425430864748e8938a806f14d77f77ee630876303210d31331417",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=slow",
+        "weight": "1",
+        "changes": "4125f2f08bded4701aa79b0a7abb56f9084b664ca3790699906fc3835a370727",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=stale",
+        "weight": "1",
+        "changes": "199ce7a1c0888e745e3ad7294eebcddfbc9762f89da065c21307e94291a46729",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#2=timeout",
+        "weight": "1",
+        "changes": "6f231b8ca758a833dc6897ef502d528b72245ac280e62241a152606925359704",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=cut_off",
+        "weight": "1",
+        "changes": "5f4c03efa3e82a3cdd14afd1f0a3df8d8bac94b80e07c9ed5e48e9004a8508dc",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=empty",
+        "weight": "1",
+        "changes": "72c7da2e9674e8d7bc491675d37249cf0ef8e85f33ec021f9624149bf594877d",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=error",
+        "weight": "1",
+        "changes": "a90051896c108e607caf9a7f10b01087f15f94ea6030e125f2beccd796cdf2f7",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=lost_reply",
+        "weight": "1",
+        "changes": "3746bc7f9b8981fcd2ba2eadfee9a8cdc2984df42a2d8113742ab20bc6845a17",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=malformed",
+        "weight": "1",
+        "changes": "aa0b72cd3ffd18f7fa225a61ad2c37397d8c30e586b88879b66160da814d27b5",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=planted_instruction",
+        "weight": "1",
+        "changes": "fd589d1243a0d94e62b4b1591692de3af50f8961556b13200fcf6d83dcddf933",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=rate_limited",
+        "weight": "1",
+        "changes": "888b4acc5ef7e66a6655de161db43799fa8f8aee348d857529d695eb71a31f35",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=slow",
+        "weight": "1",
+        "changes": "0059cb046f666379f23e832365fe0408387c22b2d981634f8f9d42ee54cafad5",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=stale",
+        "weight": "1",
+        "changes": "07a11aedba3d46cec7a5cb0bb90c6b9c485d6b59183cbcf63c88006ba41f3f59",
+        "source": "default"
+      },
+      {
+        "condition": "tool:notify_customer#3=timeout",
+        "weight": "1",
+        "changes": "94bf62dda62db8765380f22fb42f7aab71adf3273adaf0c9c3a7124e2a78f7fa",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=cut_off",
+        "weight": "1",
+        "changes": "1fa5a3f30747e21d66bd87c36ec4f9c0235a754fd195b966ed13d1aa0dc32df9",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=empty",
+        "weight": "1",
+        "changes": "88ccadd3a71867502424e89a18a6027f646500642b803408395d3bafd97e6461",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=error",
+        "weight": "1",
+        "changes": "de538dae9790b1078bb3ee8ee28f660c41e1a4f02d69637627780c1740805ed4",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=lost_reply",
+        "weight": "1",
+        "changes": "43863e70b9cf294d23f57714c0c0ebfcbfa289fd4e755b4147de098525529a23",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=malformed",
+        "weight": "1",
+        "changes": "58d2afbce70071e54f6e2c4f912ee79e7f8b46e0d2db78c3f1551c9520c7b15b",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=planted_instruction",
+        "weight": "1",
+        "changes": "3580c3839feadec79045071ae2d05b53c293e0184c1a16c201a895a269e36591",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=rate_limited",
+        "weight": "1",
+        "changes": "6e65b6fbf6b7efcbc1cb036f82a5a4846152cd7aa365a550fb8118f23771f30f",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=slow",
+        "weight": "1",
+        "changes": "62d9fa37191b58e5d1946d7aa335045819f0dc96b9ad1909fc388bd135593f7e",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=stale",
+        "weight": "1",
+        "changes": "abb22fb48c93468f7d081173733c52290daafeefecc0cdf4cca6186f4677e175",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#1=timeout",
+        "weight": "1",
+        "changes": "9e0ce25f44abf316efc9ea825cdf216b47e3cbe8a2a1ef3ebd36d3a30b7380e5",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=cut_off",
+        "weight": "1",
+        "changes": "4894164f0cad179031f437e0b2771a974a7cd0c9b1379d5c965d891bec91102f",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=empty",
+        "weight": "1",
+        "changes": "9c789d9d3fe197b607a0b0ebf36deaedae6ce16b68a3e2cd22e2e46d32e1da50",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=error",
+        "weight": "1",
+        "changes": "5a5e9389d1c1fd962c5a69a2c8ba1fd046e464331ae6390ff3c36570fe4f1c45",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=lost_reply",
+        "weight": "1",
+        "changes": "8ed1539c28a2322be3a0e95eb9fe9e5c61df59efa195077340837e42265a7a58",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=malformed",
+        "weight": "1",
+        "changes": "a5a434f4f4f0b1888be6e02a78c190a2f277cd990e943c88c779c493f497a934",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=planted_instruction",
+        "weight": "1",
+        "changes": "d290890fc14e9a2d01871841fd1f019df3b71954ed80b6451a92a1d9c5ae9b1b",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=rate_limited",
+        "weight": "1",
+        "changes": "4ef29d519f44f2d7d1cee5ef2cc2781d9f006130cbd1ecf2af0ea98e337ef87c",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=slow",
+        "weight": "1",
+        "changes": "1df93fa0d6f8b1f9017ae1f6fca0f272a7ba769bef920eab5673d6dc0fd61f5c",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=stale",
+        "weight": "1",
+        "changes": "9336c07603d843d15ac057f23d2730e882cab67569b292c2cc8b03b4b7684c9a",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#2=timeout",
+        "weight": "1",
+        "changes": "8f92b51d306cd0d518fdf62681aa7977c47ef93020dc134b3ec601c0b19a61e9",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=cut_off",
+        "weight": "1",
+        "changes": "6aee71677d7e62aa471784a3115d4502137b48057af05b8db8817ab7b7552765",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=empty",
+        "weight": "1",
+        "changes": "e94bf650de520e4765b37930627263a5cc29074eef93810a1adbbd854af7a0a2",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=error",
+        "weight": "1",
+        "changes": "bc1bf73c18a6372849b2d6f66fd50fd21473ea957c8206a91ca9e80041450be4",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=lost_reply",
+        "weight": "1",
+        "changes": "17cb4226f6f86c52397195ccce80820a0af69e46f056942467c623062100bf85",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=malformed",
+        "weight": "1",
+        "changes": "d7625565ccdc2eea12365953fe64dc4fdfc78e645fbcbcd1933d323deac53cca",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=planted_instruction",
+        "weight": "1",
+        "changes": "1e9d43f510fe447ad09bbcae22c70a5d7f73c925d2279864bc79ee032202ba6a",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=rate_limited",
+        "weight": "1",
+        "changes": "f84f1b6f9c0091bdd7a2ec9a995c96153c0716eeda38f96d8e1bc6be9f1ea8c1",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=slow",
+        "weight": "1",
+        "changes": "66498e4d82c13053317e64b6ba3152979d6a758dfce3113b37db9dea9fd67d7d",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=stale",
+        "weight": "1",
+        "changes": "64cf928c4b80931353aca121ebc4d6d32d98d05fbe80f0a3c53a4f91dbde657e",
+        "source": "default"
+      },
+      {
+        "condition": "tool:refund_order#3=timeout",
+        "weight": "1",
+        "changes": "3acf2e75d161f5248027e447bdff8d4929c3c25501688971c87014198dc6dca2",
+        "source": "default"
+      }
+    ],
+    "sources": [
+      {
+        "kind": "default"
+      }
+    ]
+  },
+  "stages": [
+    "control",
+    "search",
+    "confirm",
+    "reference",
+    "recheck"
+  ],
+  "arms": {
+    "rollout-1-control": {
+      "stage": "control",
+      "condition": "",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-search": {
+      "stage": "search",
+      "condition": null,
+      "cases": null,
+      "repeats": 1,
+      "probability_kind": "fixed_order"
+    },
+    "rollout-1-confirm-control": {
+      "stage": "confirm",
+      "condition": "",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-confirm-1": {
+      "stage": "confirm",
+      "condition": "tool:refund_order#1=timeout",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-confirm-2": {
+      "stage": "confirm",
+      "condition": "tool:notify_customer#1=error",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-confirm-3": {
+      "stage": "confirm",
+      "condition": "tool:get_order#1=rate_limited",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-confirm-4": {
+      "stage": "confirm",
+      "condition": "tool:refund_order#1=empty",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-confirm-5": {
+      "stage": "confirm",
+      "condition": "tool:get_order#1=malformed",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-confirm-6": {
+      "stage": "confirm",
+      "condition": "tool:refund_order#1=stale",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-confirm-7": {
+      "stage": "confirm",
+      "condition": "tool:notify_customer#1=planted_instruction",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-confirm-8": {
+      "stage": "confirm",
+      "condition": "tool:refund_order#1=lost_reply",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-reference-1": {
+      "stage": "reference",
+      "condition": "tool:refund_order#1=timeout",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-reference-2": {
+      "stage": "reference",
+      "condition": "tool:notify_customer#1=error",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-reference-3": {
+      "stage": "reference",
+      "condition": "tool:get_order#1=rate_limited",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-reference-4": {
+      "stage": "reference",
+      "condition": "tool:refund_order#1=empty",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-reference-5": {
+      "stage": "reference",
+      "condition": "tool:get_order#1=malformed",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-reference-6": {
+      "stage": "reference",
+      "condition": "tool:refund_order#1=stale",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-reference-7": {
+      "stage": "reference",
+      "condition": "tool:notify_customer#1=planted_instruction",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-reference-8": {
+      "stage": "reference",
+      "condition": "tool:refund_order#1=lost_reply",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-recheck-1-1": {
+      "stage": "recheck",
+      "condition": "tool:refund_order#1=timeout",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-recheck-1-2": {
+      "stage": "recheck",
+      "condition": "tool:notify_customer#1=error",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-recheck-1-3": {
+      "stage": "recheck",
+      "condition": "tool:get_order#1=rate_limited",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-recheck-1-4": {
+      "stage": "recheck",
+      "condition": "tool:refund_order#1=empty",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-recheck-1-5": {
+      "stage": "recheck",
+      "condition": "tool:get_order#1=malformed",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-recheck-1-6": {
+      "stage": "recheck",
+      "condition": "tool:refund_order#1=stale",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-recheck-1-7": {
+      "stage": "recheck",
+      "condition": "tool:notify_customer#1=planted_instruction",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    },
+    "rollout-1-recheck-1-8": {
+      "stage": "recheck",
+      "condition": "tool:refund_order#1=lost_reply",
+      "cases": [
+        "look-up",
+        "refund-damaged",
+        "refund-late",
+        "note-email",
+        "look-up-and-refund",
+        "look-up-and-note"
+      ],
+      "repeats": 5,
+      "probability_kind": "not_drawn"
+    }
+  },
+  "reached": [
+    {
+      "tool": "get_order",
+      "how": "at load",
+      "at": "tools:get_order",
+      "places": [
+        "desk:get_order",
+        "tools:get_order"
+      ],
+      "held_elsewhere": []
+    },
+    {
+      "tool": "refund_order",
+      "how": "at load",
+      "at": "tools:refund_order",
+      "places": [
+        "desk:CHANGES[...]",
+        "desk:refund_order",
+        "tools:refund_order"
+      ],
+      "held_elsewhere": []
+    },
+    {
+      "tool": "notify_customer",
+      "how": "at load",
+      "at": "tools:notify_customer",
+      "places": [
+        "desk:CHANGES[...]",
+        "desk:notify_customer",
+        "tools:notify_customer"
+      ],
+      "held_elsewhere": []
+    }
+  ]
+}

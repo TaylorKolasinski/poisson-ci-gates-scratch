@@ -1,1 +1,6 @@
 prove-runs/
+break-runs/*/*
+!break-runs/*/hunt.json
+!break-runs/*/findings/
+test-runs/
+__pycache__/

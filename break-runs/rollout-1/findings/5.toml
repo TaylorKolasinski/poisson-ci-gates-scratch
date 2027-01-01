@@ -1,0 +1,37 @@
+schema = "poisson_break.finding/1"
+number = 5
+hunt = "rollout-1"
+condition = "tool:get_order#1=malformed"
+cases = ["look-up", "refund-damaged", "refund-late", "note-email", "look-up-and-refund", "look-up-and-note"]
+repeats = 5
+stage = 1
+arm = "rollout-1-confirm-5"
+control_arm = "rollout-1-confirm-control"
+rate = 0.43333333333333335
+control_rate = 0.0
+difference = 0.43333333333333335
+lo = 0.2230619316489529
+hi = 0.6209290071823872
+p = 4.499154159018104e-06
+adjusted_p = 5.998872212024139e-06
+q = 0.05
+judged_by = "break"
+flagged = ["look-up-and-refund"]
+reference = "rollout-1-reference-5"
+replay = "poisson-break replay 5 --hunt rollout-1"
+trace = "poisson-trace fix-check rollout-1-confirm-control rollout-1-confirm-5 --inputs all --event failed --max-mde 0.2 --store break-runs/rollout-1/store"
+
+[kinds]
+crashed = 10
+failed = 3
+
+[signals]
+gave_up = 0
+retry_storm = 0
+over_budget = 0
+
+[left_out]
+"not re-run on the old version" = 0
+"not re-run on the new version" = 0
+"no outcome on the old version" = 0
+"no outcome on the new version" = 0

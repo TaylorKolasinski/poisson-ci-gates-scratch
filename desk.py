@@ -6,6 +6,7 @@ from tools import get_order, notify_customer, refund_order
 CHANGES = {"refund part or all of an order": refund_order,
            "send the customer a note about an order": notify_customer}
 LOOK_UP = "look up one order by its id"
+TRIES = 3
 
 
 def read(request):
@@ -20,10 +21,30 @@ def read(request):
         yield what, sent, re.search(r"with (\w+) taken from (\w+) of that answer", words)
 
 
+def ask(tool, sent):
+    """The order as the order system answers it. Where a change fails, see if it is there before sending it again."""
+    for _ in range(TRIES):
+        try:
+            order = tool(**sent)
+        except Exception as failed:
+            order = failed
+        if shows(order, {} if tool is get_order else sent):
+            return order
+        if tool is not get_order:
+            order = ask(get_order, {"order_id": sent["order_id"]})
+            if shows(order, sent):
+                return order
+    raise TimeoutError(f"the order system did not answer in {TRIES} tries")
+
+
+def shows(order, sent):
+    return isinstance(order, dict) and "id" in order and all(order.get(name) == value for name, value in sent.items())
+
+
 def answer(request):
     order = {}
     for what, sent, taken in read(request):
         if taken:
             sent[taken.group(1)] = order[taken.group(2)]
-        order = get_order(sent["order_id"]) if what == LOOK_UP else CHANGES[what](**sent)
-    return f"Done. Order {order['order_id']}: " + ", ".join(f"{k} {v}" for k, v in order.items() if k not in ("id", "order_id", "ok"))
+        order = ask(get_order if what == LOOK_UP else CHANGES[what], sent)
+    return f"Done. Order {sent['order_id']}: " + ", ".join(f"{k} {v}" for k, v in order.items() if k not in ("id", "order_id", "ok"))
