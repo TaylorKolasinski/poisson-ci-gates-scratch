@@ -1,0 +1,32 @@
+version = 1
+
+[target]
+kind = "rollout"
+entry = "desk:desk"
+cases = "cases.jsonl"
+
+[tools]
+"orders/lookup" = { class = "read" }
+"carrier/status" = { class = "read", at = "server:carrier_status" }
+
+[fails]
+outcomes = ["unresolved"]
+
+[vary]
+tools = ["error", "timeout"]
+inputs = []
+max_call = 1
+
+[search]
+strategy = "screen"
+runs = 60
+control_repeats = 2
+cases_per_condition = 4
+seed = 7
+
+[confirm]
+candidates = 3
+repeats = 4
+
+[output]
+folder = "break-runs"
