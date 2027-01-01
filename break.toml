@@ -1,0 +1,31 @@
+version = 1
+
+[target]
+kind = "rollout"
+entry = "returns_app.desk:desk"
+cases = "cases.jsonl"
+
+[tools]
+lookup_order = { class = "read", at = "returns_app.orders:lookup_order" }
+
+[fails]
+outcomes = ["unresolved"]
+
+[vary]
+tools = ["error", "timeout"]
+inputs = []
+max_call = 1
+
+[search]
+strategy = "screen"
+runs = 60
+control_repeats = 2
+cases_per_condition = 4
+seed = 7
+
+[confirm]
+candidates = 3
+repeats = 4
+
+[output]
+folder = "break-runs"
