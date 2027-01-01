@@ -22,7 +22,7 @@ def read(request):
 
 
 def ask(tool, sent):
-    """The order as the order system answers it. Where a change fails, see if it is there before sending it again."""
+    """The order as the order system answers it, asked again when it fails."""
     for _ in range(TRIES):
         try:
             reply = tool(**sent)
@@ -30,10 +30,6 @@ def ask(tool, sent):
             reply = failed
         if shows(reply, {} if tool is get_order else sent):
             return reply
-        if tool is not get_order:
-            reply = ask(get_order, {"order_id": sent["order_id"]})
-            if shows(reply, sent):
-                return reply
     raise TimeoutError(f"the order system did not answer in {TRIES} tries")
 
 
