@@ -6,7 +6,7 @@ from poisson_prove import Episode
 
 import server
 
-TRIES = 3
+TRIES = 1
 TOOLS = {name: wrap(name, partial(server.call_tool, name)) for name in server.list_tools()}
 
 
