@@ -14,4 +14,4 @@ jobs:
           python-version: "3.12"
       # What your agent needs to run. If the repository is a Python package: pip install poisson-break .
       - run: pip install poisson-break
-      - run: poisson-break recheck --yes --fixed --except 1,2,3
+      - run: poisson-break recheck --yes --fixed
