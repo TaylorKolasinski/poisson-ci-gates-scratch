@@ -25,15 +25,15 @@ def ask(tool, sent):
     """The order as the order system answers it. Where a change fails, see if it is there before sending it again."""
     for _ in range(TRIES):
         try:
-            order = tool(**sent)
+            reply = tool(**sent)
         except Exception as failed:
-            order = failed
-        if shows(order, {} if tool is get_order else sent):
-            return order
+            reply = failed
+        if shows(reply, {} if tool is get_order else sent):
+            return reply
         if tool is not get_order:
-            order = ask(get_order, {"order_id": sent["order_id"]})
-            if shows(order, sent):
-                return order
+            reply = ask(get_order, {"order_id": sent["order_id"]})
+            if shows(reply, sent):
+                return reply
     raise TimeoutError(f"the order system did not answer in {TRIES} tries")
 
 
