@@ -1,0 +1,6 @@
+{"id": "look-up", "input": "Look up one order by its id: order_id \"A-3317\".", "expect": {"reply_contains": "A-3317"}}
+{"id": "refund-damaged", "input": "Refund part or all of an order: order_id \"A-3318\", amount 48.0, reason \"damaged\".", "expect": {"reply_contains": "amount 48.0"}}
+{"id": "refund-late", "input": "Refund part or all of an order: order_id \"A-3319\", amount 12.5, reason \"late\".", "expect": {"reply_contains": "amount 12.5"}}
+{"id": "note-email", "input": "Send the customer a note about an order: order_id \"A-3320\", channel \"email\".", "expect": {"reply_contains": "channel email"}}
+{"id": "look-up-and-refund", "input": "First, look up one order by its id: order_id \"A-3321\". Then refund part or all of an order, with order_id taken from id of that answer: amount 30.0, reason \"other\".", "expect": {"reply_contains": "amount 30.0"}}
+{"id": "look-up-and-note", "input": "First, look up one order by its id: order_id \"A-3322\". Then send the customer a note about an order, with order_id taken from id of that answer: channel \"sms\".", "expect": {"reply_contains": "channel sms"}}
