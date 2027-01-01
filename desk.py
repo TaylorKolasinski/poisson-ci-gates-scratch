@@ -6,7 +6,7 @@ from tools import get_order, notify_customer, refund_order
 CHANGES = {"refund part or all of an order": refund_order,
            "send the customer a note about an order": notify_customer}
 LOOK_UP = "look up one order by its id"
-TRIES = 3
+TRIES = 1
 
 
 def read(request):
