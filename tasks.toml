@@ -1,0 +1,64 @@
+# Poisson Tasks: what to run, against which model, and when to stop.
+# Edit it freely.  It never holds a key, only the name of the variable that does.
+version = 2
+
+[model]
+provider = "openai"                 # openai | anthropic | ollama | vllm | openai-compatible
+name = "gpt-6-luna"                 # the model id the endpoint expects
+base_url = "https://api.openai.com/v1"
+api_key_env = "OPENAI_API_KEY"      # the NAME of the variable that holds the key; "" for none.
+                                    # Its name must contain API_KEY, which keeps the key from the program under test.
+# allow_plain_http_key = false      # send the key over plain http to another machine
+
+[model.price]                       # dollars per million tokens, from your provider's price page
+input = 0.1
+cached_input = 0.01
+output = 0.5
+read_on = "2026-11-15"              # when you read them
+
+[measure]
+preset = "custom"                   # first-look | tool-choice | error-recovery | long-sessions | planning | reading-and-filling | profile | custom
+strictness = "strict"               # strict | leaky
+
+[measure.dials]                     # each dial with its levels, in the order they run
+depth = [1, 2]
+faults = [1, 2]
+
+[tasks]
+per_level = 10                      # 1 to 60, from the published cards' seed list; or:
+# seeds = [404, 55, 2121]
+attempts = 1
+# generator_version = "own-4"       # leave unset: another version moves every task id
+
+[decoding]                          # sent with every model call; "not sent" leaves a field out
+temperature = 1.0
+top_p = 1.0
+reasoning_effort = "none"
+max_tokens = 2048
+
+[limits]
+spend_usd = 1.00                    # the run stops once it has spent this
+# tokens = 2_000_000
+max_model_calls = 32                # per episode
+concurrency = 8
+
+[output]
+runs = "runs"                       # run folders go here, beside this file
+tasks = "tasks"
+
+[own]                               # your tools: the tasks are made on them, with simulated responses
+file = "tools.json"                 # an OpenAI tools file, an MCP tool list, or an OpenAPI document
+format = "auto"                     # auto | openai | mcp | openapi
+name = "support-desk"               # shown on the card
+read = ["get_order"]                # effects Tasks could not read from the file
+write = ["refund_order", "notify_customer"]
+
+# One line per tool, what a request says instead of the tool's name:
+# [own.intents]
+# refund_order = "refund a customer's order"
+
+[[own.flow]]                        # a value from one tool's output into another's input
+from = "get_order"
+field = "id"
+to = "refund_order"
+param = "order_id"

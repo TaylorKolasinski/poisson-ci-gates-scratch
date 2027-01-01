@@ -1,0 +1,18 @@
+# Each case of cases.jsonl, with an order system that leaves one call in ten, or three in ten, unanswered.
+target = "rollout:rollout"
+target_id = "support-desk"
+t_unit = "requests"
+replicates = 202
+
+[axes.case]
+type = "categorical"
+values = ["look-up", "refund-damaged", "refund-late", "note-email", "look-up-and-refund", "look-up-and-note"]
+
+[axes.trouble]
+type = "continuous"
+values = [0.1, 0.3]
+
+[declare]
+outcomes = ["resolved", "unresolved"]
+failures = ["unresolved"]
+successes = ["resolved"]
